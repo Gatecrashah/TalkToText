@@ -2,8 +2,8 @@ import Foundation
 
 struct VersionInfo {
     static let version = "1.4.0"
-    static let gitHash = "5531c5821a98177e707e2ee689646a64df9069df"
-    static let buildDate = "2025-11-03"
+    static let gitHash = "613bfcd3cda35b58485f9dc67899ff73068e315c"
+    static let buildDate = "2025-11-08"
     
     static var displayVersion: String {
         if gitHash != "dev-build" && gitHash != "unknown" && !gitHash.isEmpty {

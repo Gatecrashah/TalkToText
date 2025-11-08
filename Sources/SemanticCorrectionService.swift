@@ -67,7 +67,7 @@ final class SemanticCorrectionService {
         guard let apiKey = keychainService.getQuietly(service: "AudioWhisper", account: "OpenAI") else {
             return text
         }
-        let prompt = readPromptFile(name: "cloud_openai_prompt.txt") ?? "You are a transcription corrector. Fix grammar, casing, punctuation, and obvious mis-hearings that do not change meaning. Remove filler words and transcribed pauses that add no meaning (e.g., 'um', 'uh', 'erm', 'you know', 'like' as filler; '[pause]', '(pause)', ellipses for hesitations). Do not remove meaningful words. Do not summarize or add content. Output only the corrected text."
+        let prompt = readPromptFile(name: "cloud_openai_prompt.txt") ?? "You are a transcription editor. Clean up this text by:\n- Fixing grammar, punctuation, capitalization\n- Removing fillers: um, uh, like, you know, erm\n- Removing pause markers: [pause], (pause), hesitation ellipses\n\nPreserve all meaningful content. Don't rephrase or summarize."
         let url = "https://api.openai.com/v1/chat/completions"
         let headers: HTTPHeaders = [
             "Authorization": "Bearer \(apiKey)",
@@ -112,7 +112,7 @@ final class SemanticCorrectionService {
             "X-Goog-Api-Key": apiKey,
             "Content-Type": "application/json"
         ]
-        let prompt = readPromptFile(name: "cloud_gemini_prompt.txt") ?? "You are a transcription corrector. Fix grammar, casing, punctuation, and obvious mis-hearings that do not change meaning. Remove filler words and transcribed pauses that add no meaning (e.g., 'um', 'uh', 'erm', 'you know', 'like' as filler; '[pause]', '(pause)', ellipses for hesitations). Do not remove meaningful words. Do not summarize or add content. Output only the corrected text."
+        let prompt = readPromptFile(name: "cloud_gemini_prompt.txt") ?? "You are a transcription editor. Clean up this text by:\n- Fixing grammar, punctuation, capitalization\n- Removing fillers: um, uh, like, you know, erm\n- Removing pause markers: [pause], (pause), hesitation ellipses\n\nPreserve all meaningful content. Don't rephrase or summarize."
         let body: [String: Any] = [
             "contents": [[
                 "parts": [[
@@ -120,7 +120,7 @@ final class SemanticCorrectionService {
                 ]]
             ]],
             "generationConfig": [
-                "temperature": 0.3,
+                "temperature": 0.0,
                 "maxOutputTokens": 8192  // Standardized limit
             ]
         ]

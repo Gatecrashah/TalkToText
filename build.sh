@@ -90,12 +90,16 @@ fi
 
 # Build for release
 echo "📦 Building for release..."
-swift build -c release --arch arm64 --arch x86_64
+swift build -c release --arch arm64 --arch x86_64 2>&1 | tee build.log
 
-if [ $? -ne 0 ]; then
-  echo "❌ Build failed!"
+# Check if the executable was actually created (workaround for swift-collections warning)
+if [ ! -f ".build/apple/Products/Release/AudioWhisper" ]; then
+  echo "❌ Build failed - executable not created!"
+  cat build.log
   exit 1
 fi
+
+rm -f build.log
 
 # Create app bundle
 echo "Creating app bundle..."

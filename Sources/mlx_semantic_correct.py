@@ -49,10 +49,11 @@ def main():
             return print(json.dumps({"success": False, "error": "MLX model not available offline. Please open Settings to download it."}))
         # Load prompt from file if provided, else use default
         default_prompt = (
-            "You are a transcription corrector. Fix grammar, casing, punctuation, and obvious mis-hearings "
-            "that do not change meaning. Remove filler words and transcribed pauses that add no meaning "
-            "(e.g., 'um', 'uh', 'erm', 'you know', 'like' as filler; '[pause]', '(pause)', ellipses for hesitations). "
-            "Do not remove meaningful words. Do not summarize or add content. Output only the corrected text."
+            "You are a transcription editor. Clean up this text by:\n"
+            "- Fixing grammar, punctuation, capitalization\n"
+            "- Removing fillers: um, uh, like, you know, erm\n"
+            "- Removing pause markers: [pause], (pause), hesitation ellipses\n\n"
+            "Preserve all meaningful content. Don't rephrase or summarize."
         )
         system_prompt = default_prompt
         if len(sys.argv) >= 4:
@@ -85,8 +86,8 @@ def main():
                 tokenizer,
                 prompt=prompt,
                 max_tokens=max_tokens,
-                temp=0.2,
-                top_p=0.9,
+                temp=0.0,
+                top_p=1.0,
                 verbose=False,
             )
         except TypeError:
